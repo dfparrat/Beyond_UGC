@@ -513,17 +513,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   desktopCarouselEl.setAttribute('tabindex', '0');
 
-  desktopCarouselEl.addEventListener('keydown', function (event) {
-    if (window.innerWidth < 992) return;
-    if (event.key === 'ArrowRight') {
-      desktopCarousel.next();
-      event.preventDefault();
-    } else if (event.key === 'ArrowLeft') {
-      desktopCarousel.prev();
-      event.preventDefault();
-    }
-  });
-
   let wheelLock = false;
   desktopCarouselEl.addEventListener('wheel', function (event) {
     if (window.innerWidth < 992 || wheelLock) return;
@@ -586,9 +575,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 dotsContainer.innerHTML = '';
                 for (let i = 0; i < totalSlides; i++) {
                     const dot = document.createElement('button');
+                    dot.type = 'button';
                     dot.classList.add('dot');
                     if (i === 0) dot.classList.add('active');
                     dot.setAttribute('data-index', i);
+                    dot.setAttribute('aria-label', `Show area ${i + 1}`);
                     dot.addEventListener('click', function() {
                         goToSlide(parseInt(this.getAttribute('data-index')));
                     });
@@ -601,6 +592,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 const dots = dotsContainer.querySelectorAll('.dot');
                 dots.forEach((dot, i) => {
                     dot.classList.toggle('active', i === index);
+                    if (i === index) dot.setAttribute('aria-current', 'true');
+                    else dot.removeAttribute('aria-current');
+                });
+                cards.forEach((card, i) => {
+                    card.inert = window.innerWidth <= 768 && i !== index;
                 });
             }
 
@@ -664,6 +660,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     const mobileNow = window.innerWidth <= 768;
                     if (!mobileNow) {
                         container.style.transform = 'translateX(0)';
+                        updateDots(currentIndex);
                     } else {
                         goToSlide(currentIndex);
                     }
@@ -671,7 +668,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             // ---- Keyboard accessibility ----
-            document.addEventListener('keydown', function(e) {
+            wrapper.addEventListener('keydown', function(e) {
                 if (window.innerWidth > 768) return;
                 if (e.key === 'ArrowLeft') { prevSlide(); e.preventDefault(); }
                 else if (e.key === 'ArrowRight') { nextSlide(); e.preventDefault(); }
@@ -683,11 +680,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     goToSlide(0);
                 } else {
                     container.style.transform = 'translateX(0)';
+                    updateDots(currentIndex);
                 }
             });
             // fallback if load already fired
             if (document.readyState === 'complete' || document.readyState === 'interactive') {
                 if (window.innerWidth <= 768) goToSlide(0);
-                else container.style.transform = 'translateX(0)';
+                else {
+                    container.style.transform = 'translateX(0)';
+                    updateDots(currentIndex);
+                }
             }
         })();

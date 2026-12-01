@@ -81,7 +81,7 @@
         (anchor.classList.contains("hire-now-btn") && (isInHeader || isInFooter)) ||
         anchor.classList.contains("btn-get-hired") ||
         anchor.classList.contains("cta-button") ||
-        hasAny(text, ["book now", "schedule with us", "schedule a meeting", "book a call", "get guidance", "schedule a consultation", "book a strategy call", "contact us", "ask about coaching", "join today", "apply to join"])
+        hasAny(text, ["book now", "schedule with us", "schedule a meeting", "book a call", "get yours!", "get guidance", "schedule a consultation", "book a strategy call", "contact us", "ask about coaching", "join today", "apply to join"])
       ) {
         setHref(anchor, links.beacons.profile);
       }

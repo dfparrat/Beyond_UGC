@@ -149,3 +149,39 @@
   window.addEventListener('hashchange', openHashGroup);
   updateViewport();
 })();
+
+(function () {
+  const hire = document.getElementById('hire');
+  const desktop = document.getElementById('servicesCarouselDesktop');
+  const mobile = document.getElementById('servicesCarouselMobile');
+  if (!hire || !desktop || !mobile) return;
+
+  const areas = new Map([
+    ['#ugc-niches', [0, 0]],
+    ['#content-social', [1, 5]],
+    ['#income-ecommerce', [3, 11]],
+    ['#skills-foundations', [5, 16]]
+  ]);
+
+  function showArea() {
+    const slides = areas.get(window.location.hash);
+    if (!slides) return;
+
+    if (typeof bootstrap !== 'undefined') {
+      [desktop, mobile].forEach((element, index) => {
+        const carousel = bootstrap.Carousel.getOrCreateInstance(element);
+        carousel.pause();
+        carousel.to(slides[index]);
+      });
+    }
+    hire.scrollIntoView({ block: 'start' });
+  }
+
+  document.querySelectorAll('.snaps-section a[href^="pricing.html#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (link.hash === window.location.hash) showArea();
+    });
+  });
+  window.addEventListener('hashchange', showArea);
+  showArea();
+})();

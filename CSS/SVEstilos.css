@@ -1239,6 +1239,43 @@ section {
   align-items: flex-start;
 }
 
+#moresnap .method-message {
+  width: min(100%, 720px);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--rose);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  box-shadow: 0 10px 30px var(--shadow);
+  text-align: center;
+}
+
+#moresnap .method-message__label {
+  display: block;
+  color: var(--burgundy);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+#moresnap .method-message__headline {
+  margin: .5rem 0;
+  color: var(--burgundy);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+#moresnap .method-message__description {
+  max-width: 46ch;
+  margin: 0 auto;
+  color: var(--text-body);
+  font-size: clamp(.95rem, 2.5vw, 1.1rem);
+  line-height: 1.5;
+}
+
 #moresnap .features-carousel-container {
   position: relative;
   overflow: hidden;

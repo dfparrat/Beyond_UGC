@@ -457,6 +457,188 @@ a.card-link p {
     }
 }
 
+#hire {
+    scroll-margin-top: 6rem;
+}
+
+#hire .services-showcase {
+    width: 100%;
+    padding: 0 2.5rem 2.5rem;
+}
+
+#hire .service-card {
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#hire .service-icon {
+    height: 220px;
+    padding: 0;
+    overflow: hidden;
+}
+
+#hire .service-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#hire .service-details {
+    margin-top: auto;
+}
+
+#hire .carousel-indicators {
+    bottom: -2.5rem;
+    flex-wrap: wrap;
+}
+
+#hire .carousel-indicators [data-bs-target] {
+    background-color: var(--burgundy);
+}
+
+#hire .carousel-control-prev,
+#hire .carousel-control-next {
+    width: 2rem;
+}
+
+#hire .carousel-control-prev { left: -2rem; }
+#hire .carousel-control-next { right: -2rem; }
+
+#hire .carousel-control-prev-icon,
+#hire .carousel-control-next-icon {
+    filter: invert(1);
+}
+
+.snaps-section {
+    padding: 4rem 1rem 0;
+    text-align: center;
+}
+
+.snaps-section h2 {
+    margin-bottom: 3rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 2.8rem);
+}
+
+.snaps-section .highlight {
+    color: var(--burgundy);
+    font-style: italic;
+}
+
+.snaps-section .carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.snaps-section .snaps-container {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    transition: transform .4s ease;
+}
+
+.snaps-section .snap-card {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 1.5rem .75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.snaps-section .snap-card img {
+    display: block;
+    width: min(100%, 220px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: 0 auto 1rem;
+}
+
+.snaps-section .step-number {
+    color: var(--burgundy);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+}
+
+.snaps-section .divider {
+    width: 1rem;
+    flex: 0 0 1rem;
+}
+
+.snaps-section .carousel-btn {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg-card);
+    color: var(--burgundy);
+    font-size: 1.6rem;
+}
+
+.snaps-section .carousel-btn.prev { left: 0; }
+.snaps-section .carousel-btn.next { right: 0; }
+
+.snaps-section .carousel-dots {
+    display: none;
+    justify-content: center;
+    gap: .6rem;
+    margin-top: 1.5rem;
+}
+
+.snaps-section .carousel-dots .dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rose);
+}
+
+.snaps-section .carousel-dots .dot.active { background: var(--burgundy); }
+
+.snaps-section .cta-container {
+    margin-top: 4rem;
+    padding: 4rem 2rem;
+    background: var(--bg-brand-deep);
+    color: var(--text-on-dark);
+    border-radius: var(--radius);
+}
+
+.snaps-section .cta-container p { margin: 1rem auto 2rem; }
+.snaps-section .cta-button { display: inline-block; padding: .8rem 2.4rem; text-decoration: none; }
+
+@media (max-width: 768px) {
+    #hire .services-showcase { width: 100%; padding: 0 2rem 2.5rem; }
+    #hire #servicesCarouselMobile { padding-bottom: 135px; }
+    #hire #servicesCarouselMobile .carousel-indicators { bottom: 8px; margin: 0 1rem; }
+    #hire #servicesCarouselMobile .carousel-indicators [data-bs-target] {
+        width: 20px;
+        height: 20px;
+        margin: 1px;
+        border: 4px solid transparent;
+        background-clip: padding-box;
+    }
+    #hire #servicesCarouselMobile .carousel-control-prev,
+    #hire #servicesCarouselMobile .carousel-control-next { bottom: 135px; }
+    .snaps-section .snap-card { flex: 0 0 100%; }
+    .snaps-section .divider { display: none; }
+    .snaps-section .carousel-btn,
+    .snaps-section .carousel-dots { display: flex; align-items: center; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snaps-section .snaps-container { transition: none; }
+}
+
 .services-title {
     font-size: 2.5rem;
     text-align: center;
