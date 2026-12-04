@@ -50,3 +50,90 @@
   reducedMotion.addEventListener('change', scheduleUpdate);
   scheduleUpdate();
 })();
+
+// OUR HISTORY script
+(() => {
+  const section = document.querySelector('#our-history');
+  if (!section) return;
+
+  const carousel = section.querySelector('.our-history__carousel');
+  const cards = [...section.querySelectorAll('.our-history__card')];
+  const controls = section.querySelector('.our-history__controls');
+  const dotsContainer = section.querySelector('.our-history__dots');
+  const previous = section.querySelector('[data-history-previous]');
+  const next = section.querySelector('[data-history-next]');
+  const mobile = window.matchMedia('(max-width: 700px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!carousel || !cards.length || !controls || !dotsContainer || !previous || !next) return;
+
+  let activeIndex = 0;
+  const dots = cards.map((card, index) => {
+    const dot = document.createElement('button');
+    const title = card.querySelector('h3');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Show ${title ? title.textContent.trim() : `story ${index + 1}`}`);
+    dot.addEventListener('click', () => showCard(index));
+    dotsContainer.append(dot);
+    return dot;
+  });
+
+  function showCard(index) {
+    activeIndex = (index + cards.length) % cards.length;
+    cards.forEach((card, cardIndex) => {
+      const active = cardIndex === activeIndex;
+      const hidden = mobile.matches && !active;
+      card.classList.toggle('is-active', active);
+      card.setAttribute('aria-hidden', String(hidden));
+      card.inert = hidden;
+      dots[cardIndex].setAttribute('aria-current', String(active));
+    });
+  }
+
+  previous.addEventListener('click', () => showCard(activeIndex - 1));
+  next.addEventListener('click', () => showCard(activeIndex + 1));
+  mobile.addEventListener('change', () => showCard(activeIndex));
+
+  let touchStart = null;
+  carousel.addEventListener('pointerdown', event => {
+    touchStart = mobile.matches && event.pointerType === 'touch'
+      ? { x: event.clientX, y: event.clientY }
+      : null;
+  });
+  carousel.addEventListener('pointerup', event => {
+    if (!touchStart) return;
+    const deltaX = event.clientX - touchStart.x;
+    const deltaY = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      showCard(activeIndex + (deltaX < 0 ? 1 : -1));
+    }
+  });
+  carousel.addEventListener('pointercancel', () => { touchStart = null; });
+
+  cards.forEach(card => {
+    card.addEventListener('pointermove', event => {
+      if (mobile.matches || reducedMotion.matches || event.pointerType !== 'mouse') return;
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      card.style.setProperty('--history-tilt-x', `${(0.5 - y) * 5}deg`);
+      card.style.setProperty('--history-tilt-y', `${(x - 0.5) * 5}deg`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--history-tilt-x');
+      card.style.removeProperty('--history-tilt-y');
+    });
+  });
+
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      cards.forEach(card => {
+        card.style.removeProperty('--history-tilt-x');
+        card.style.removeProperty('--history-tilt-y');
+      });
+    }
+  });
+
+  showCard(activeIndex);
+})();
