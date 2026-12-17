@@ -315,6 +315,99 @@
   object-position: center 28%;
 }
 
+#our-history .history-photos {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+#our-history .history-photos__stack {
+  display: grid;
+  width: min(60%, clamp(130px, 45vw, 220px));
+  aspect-ratio: 1;
+}
+
+#our-history .history-photos__stack img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: var(--position);
+  transform: rotate(var(--tilt));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+}
+
+#our-history .history-photos--shuffle img {
+  border: 3px solid white;
+  border-radius: 10px;
+  animation: history-shuffle 12s cubic-bezier(.34, 1.56, .64, 1) infinite,
+    history-four-layers 12s steps(1) infinite;
+  animation-delay: calc(var(--i) * -9s);
+}
+
+#our-history .history-photos--vertical img {
+  border: 3px solid white;
+  border-radius: 10px;
+  animation: history-rise 9s ease-in-out infinite,
+    history-three-layers 9s steps(1) infinite;
+  animation-delay: calc(var(--i) * -6s);
+}
+
+#our-history .history-photos--polaroid img {
+  border: 10px solid #f2f2f2;
+  animation: history-polaroid 10s ease-in-out infinite,
+    history-four-layers 10s steps(1) infinite;
+  animation-delay: calc(var(--i) * -2.5s);
+}
+
+@keyframes history-four-layers {
+  0% { z-index: 4; }
+  25% { z-index: 1; }
+  50% { z-index: 2; }
+  75% { z-index: 3; }
+}
+
+@keyframes history-three-layers {
+  0% { z-index: 3; }
+  33.333% { z-index: 1; }
+  66.666% { z-index: 2; }
+}
+
+@keyframes history-shuffle {
+  0%, 5% { transform: rotate(0deg); }
+  10%, 20% { transform: rotate(var(--tilt)); }
+  22.5%, 25% { transform: translateX(var(--shuffle-distance, -150%)) rotate(0deg); }
+  27.5%, 100% { transform: rotate(var(--tilt)); }
+}
+
+@keyframes history-rise {
+  0%, 27% { transform: rotate(var(--tilt)); }
+  30%, 33.333% { transform: translateY(-120%) rotate(0deg); }
+  36.333%, 100% { transform: rotate(var(--tilt)); }
+}
+
+@keyframes history-polaroid {
+  0%, 20% { transform: rotate(var(--tilt)); }
+  22.5%, 25% { transform: translateX(120%) rotate(var(--tilt)); }
+  30%, 100% { transform: rotate(var(--tilt)); }
+}
+
+@media (max-width: 700px) {
+  #our-history .history-photos--shuffle {
+    --shuffle-distance: -110%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #our-history .history-photos__stack img {
+    animation: none;
+    z-index: calc(4 - var(--i));
+  }
+}
+
 #our-history .our-history__card-content {
   padding: clamp(1.25rem, 2vw, 2rem);
 }
