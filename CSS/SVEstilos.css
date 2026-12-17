@@ -237,7 +237,8 @@ h1, h2, h3 {
 }
 
 #heroCarousel h1,
-#heroCarousel h1 * {
+#heroCarousel h1 *,
+#heroCarousel h2.hero-title {
   color: #fff;
 }
 
