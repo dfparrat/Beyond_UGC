@@ -236,6 +236,11 @@ h1, h2, h3 {
   min-height: 100vh;
 }
 
+#heroCarousel h1,
+#heroCarousel h1 * {
+  color: #fff;
+}
+
 .hero-slide {
   position: absolute;
   inset: 0;
@@ -256,6 +261,13 @@ h1, h2, h3 {
   display: none;
 }
 
+#heroCarousel img[src="IMG/profile_2-hero.jpg"] { object-position: 50% 25%; }
+#heroCarousel img[src="IMG/profile_17-hero.jpg"] { object-position: 50% 40%; }
+#heroCarousel img[src="IMG/profile_15-hero.jpg"] { object-position: 52% 25%; }
+#heroCarousel img[src="IMG/profile_1-hero.jpg"] { object-position: 50% 30%; }
+#heroCarousel img[src="IMG/profile_18-hero.jpg"] { object-position: 50% 40%; }
+#heroCarousel img[src="IMG/profile_14-hero.jpg"] { object-position: 50% 85%; }
+
 @supports (width: calc(1px * tan(45deg))) {
   @media (prefers-reduced-motion: no-preference) {
     #heroCarousel .photo-arch:has(.hero-image-ring) {
@@ -267,15 +279,16 @@ h1, h2, h3 {
     }
 
     #heroCarousel .hero-image-ring {
-      --image-width: min(55vw, 220px);
+      --image-width: min(40vw, 150px);
       --image-radius: calc(var(--image-width) / (2 * tan(180deg / var(--image-count))));
       display: block;
       position: absolute;
-      top: 0;
+      top: 50%;
       left: 50%;
       width: var(--image-width);
-      height: 100%;
+      aspect-ratio: 3 / 4;
       margin-left: calc(var(--image-width) / -2);
+      margin-top: calc(var(--image-width) * -2 / 3);
       transform-style: preserve-3d;
       animation: hero-image-rotate 16s linear infinite;
       pointer-events: none;
@@ -289,6 +302,29 @@ h1, h2, h3 {
       backface-visibility: hidden;
       transform: rotateY(calc(var(--image-index) * 360deg / var(--image-count))) translateZ(var(--image-radius));
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #heroCarousel .photo-arch:has(.hero-image-ring) > img {
+    opacity: 0;
+  }
+
+  #heroCarousel .hero-image-ring {
+    display: block;
+    position: absolute;
+    inset: 4%;
+    pointer-events: none;
+  }
+
+  #heroCarousel .hero-image-ring > img {
+    position: absolute;
+    top: 0;
+    left: 3%;
+    width: 88%;
+    height: 96%;
+    z-index: calc(6 - var(--image-index));
+    transform: translateX(calc(var(--image-index) * 2%)) rotate(calc((var(--image-index) - 2.5) * 2deg));
   }
 }
 
@@ -321,6 +357,33 @@ h1, h2, h3 {
   #heroCarousel > .hero-carousel-btn,
   #heroCarousel > .hero-carousel-dots {
     display: none;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  #heroCarousel > .hero-slide:not(:first-child) {
+    display: block;
+  }
+
+  #heroCarousel > .hero-slide:first-child:not(.active) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #heroCarousel > .hero-slide.active {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  #heroCarousel > .hero-carousel-btn,
+  #heroCarousel > .hero-carousel-dots {
+    display: flex;
   }
 }
 

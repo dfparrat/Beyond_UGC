@@ -50,6 +50,7 @@ window.addEventListener('scroll', function() {
     const prev   = document.getElementById('heroPrev');
     const next   = document.getElementById('heroNext');
     const mobileViewport = window.matchMedia('(max-width: 768px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const TOTAL  = slides.length;
     const parsedInterval = parseInt(carousel.dataset.autoplayInterval || '', 10);
     const INTERVAL = Number.isFinite(parsedInterval) && parsedInterval > 0 ? parsedInterval : 5000;
@@ -57,7 +58,7 @@ window.addEventListener('scroll', function() {
     let timer;
 
     function goTo(index) {
-      if (mobileViewport.matches) return;
+      if (mobileViewport.matches && !reducedMotion.matches) return;
       slides[current].classList.remove('active');
       dots[current].classList.remove('active');
       dots[current].setAttribute('aria-selected', 'false');
@@ -70,7 +71,7 @@ window.addEventListener('scroll', function() {
     function startTimer() {
       clearInterval(timer);
       timer = null;
-      if (mobileViewport.matches) return;
+      if (mobileViewport.matches || reducedMotion.matches) return;
       timer = setInterval(function () { goTo(current + 1); }, INTERVAL);
     }
 
@@ -78,10 +79,17 @@ window.addEventListener('scroll', function() {
       startTimer();
     }
 
+    function handleMotionChange() {
+      if (reducedMotion.matches) goTo(0);
+      startTimer();
+    }
+
     if (typeof mobileViewport.addEventListener === 'function') {
       mobileViewport.addEventListener('change', handleViewportChange);
+      reducedMotion.addEventListener('change', handleMotionChange);
     } else {
       mobileViewport.addListener(handleViewportChange);
+      reducedMotion.addListener(handleMotionChange);
     }
 
     // Arrow buttons

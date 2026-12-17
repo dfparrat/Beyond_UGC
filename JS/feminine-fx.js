@@ -12,14 +12,16 @@ if (services && !document.querySelector('.bu-ribbon')) {
 if (homePage) {
   const hero = document.querySelector('#heroCarousel');
   const heroImages = hero ? Array.from(hero.querySelectorAll('.hero-slide .photo-arch > img')) : [];
+  const extraImages = hero ? hero.querySelector('#hero-extra-images') : null;
+  const ringImages = heroImages.concat(extraImages ? Array.from(extraImages.content.querySelectorAll('img')) : []);
   if (heroImages.length >= 3) {
     heroImages.forEach((image, imageIndex) => {
       const ring = document.createElement('div');
       ring.className = 'hero-image-ring';
       ring.setAttribute('aria-hidden', 'true');
-      ring.style.setProperty('--image-count', heroImages.length);
-      heroImages.forEach((_, index) => {
-        const clone = heroImages[(imageIndex + index) % heroImages.length].cloneNode(true);
+      ring.style.setProperty('--image-count', ringImages.length);
+      ringImages.forEach((_, index) => {
+        const clone = ringImages[(imageIndex + index) % ringImages.length].cloneNode(true);
         clone.classList.remove('fx', 'fx-in');
         clone.removeAttribute('style');
         clone.style.setProperty('--image-index', index);
